@@ -1,7 +1,7 @@
 import telebot
 import random
 
-TOKEN = "BOT_TOKENINGIZNI_BU_YERGA_YOZING"
+TOKEN = os.getenv("BOT_TOKEN")
 
 bot = telebot.TeleBot(TOKEN)
 
