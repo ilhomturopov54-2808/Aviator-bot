@@ -1,0 +1,42 @@
+import telebot
+import random
+
+TOKEN = "BOT_TOKENINGIZNI_BU_YERGA_YOZING"
+
+bot = telebot.TeleBot(TOKEN)
+
+history = []
+
+@bot.message_handler(commands=['start'])
+def start(message):
+    bot.reply_to(message,
+        "AVIATOR STATISTIK BOT\n"
+        "Natijalarni kiriting: 1.25, 2.40, 3.50\n"
+        "/signal - statistik tahlil\n"
+        "/stats - statistika")
+
+@bot.message_handler(commands=['add'])
+def add(message):
+    try:
+        value = float(message.text.split()[1])
+        history.append(value)
+        bot.reply_to(message, "Natija saqlandi.")
+    except:
+        bot.reply_to(message, "Masalan: /add 2.45")
+
+@bot.message_handler(commands=['signal'])
+def signal(message):
+    if len(history) < 10:
+        bot.reply_to(message, "Kamida 10 ta natija kiriting.")
+        return
+
+    avg = sum(history[-10:]) / 10
+    bot.reply_to(message,
+        f"So‘nggi 10 raund o‘rtachasi: {avg:.2f}x\n"
+        "Bu statistik ko‘rsatkich, keyingi raundni kafolatlamaydi.")
+
+@bot.message_handler(commands=['stats'])
+def stats(message):
+    bot.reply_to(message, f"Jami natijalar: {len(history)}")
+
+bot.infinity_polling()
